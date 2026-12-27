@@ -16,5 +16,5 @@ The `redis` service wraps ioredis to make it work
  directly with Knifecycle based frameworks like
  Whook.
 
-[See in context](./src/index.ts#L6-L11)
+[See in context](./src/services/redis.ts#L12-L17)
 

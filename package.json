@@ -9,7 +9,12 @@
       ],
       "bundleFiles": [
         "dist",
-        "src"
+        "!dist/**/*.test.js",
+        "!dist/**/*.test.js.map",
+        "!dist/**/*.test.d.ts",
+        "src",
+        "!src/**/*.test.ts",
+        "!src/**/__snapshots__"
       ]
     },
     "configs": [
@@ -26,9 +31,21 @@
   "name": "simple-redis-service",
   "version": "6.1.0",
   "description": "A simple Redis wrapper around the ioredis module.",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
   "type": "module",
+  "exports": {
+    "./libs/*.js": {
+      "import": "./dist/libs/*.js",
+      "types": "./dist/libs/*.d.ts"
+    },
+    "./services/*.js": {
+      "import": "./dist/services/*.js",
+      "types": "./dist/services/*.d.ts"
+    },
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
   "keywords": [
     "redis",
     "knifecycle"
@@ -37,7 +54,6 @@
     "architecture": "jsarch 'src/**/*.ts' > ARCHITECTURE.md && git add ARCHITECTURE.md",
     "build": "rimraf 'dist' && tsc --outDir dist",
     "changelog": "conventional-changelog -p conventionalcommits -i CHANGELOG.md -s && git add CHANGELOG.md",
-    "cli": "env NODE_ENV=${NODE_ENV:-cli}",
     "commitlint": "commitlint",
     "cover": "node --run jest -- --coverage",
     "doc": "echo \"# API\" > API.md; jsdoc2md 'dist/**/*.js' >> API.md && git add API.md",
@@ -67,33 +83,33 @@
   },
   "homepage": "https://github.com/nfroidure/simple-redis-service#readme",
   "dependencies": {
-    "common-services": "^20.1.0",
-    "ioredis": "6.0.0",
-    "knifecycle": "21.4.0",
-    "yerror": "^11.0.0"
+    "common-services": "^21.0.1",
+    "ioredis": "6.2.0",
+    "knifecycle": "22.0.0",
+    "yerror": "^11.1.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.2",
-    "@commitlint/config-conventional": "^21.2.2",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
-    "@swc/cli": "^0.8.1",
-    "@swc/core": "^1.16.1",
+    "@swc/cli": "^0.8.2",
+    "@swc/core": "^1.16.32",
     "@swc/jest": "^0.2.39",
     "conventional-changelog": "8.1.3",
-    "conventional-changelog-conventionalcommits": "^10.2.1",
-    "eslint": "^10.9.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-jest": "^29.16.6",
-    "eslint-plugin-prettier": "^5.5.6",
-    "jest": "^30.5.1",
+    "conventional-changelog-conventionalcommits": "^10.4.3",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-jest": "^29.18.8",
+    "eslint-plugin-prettier": "^5.5.7",
+    "jest": "^30.5.2",
     "jsarch": "^7.1.2",
     "jsdoc-to-markdown": "^9.1.3",
-    "metapak": "^7.1.1",
-    "metapak-nfroidure": "22.2.1",
-    "prettier": "^3.9.6",
-    "rimraf": "^6.1.3",
+    "metapak": "^8.0.0",
+    "metapak-nfroidure": "23.0.2",
+    "prettier": "^3.10.3",
+    "rimraf": "^6.1.6",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.69.0"
+    "typescript-eslint": "^8.77.0"
   },
   "engines": {
     "node": ">=24.14.0"
@@ -101,7 +117,12 @@
   "contributors": [],
   "files": [
     "dist",
+    "!dist/**/*.test.js",
+    "!dist/**/*.test.js.map",
+    "!dist/**/*.test.d.ts",
     "src",
+    "!src/**/*.test.ts",
+    "!src/**/__snapshots__",
     "LICENSE",
     "README.md",
     "CHANGELOG.md"
@@ -131,7 +152,7 @@
     },
     "testEnvironment": "node",
     "moduleNameMapper": {
-      "(.+)\\.js": "$1"
+      "^(\\.{1,2}/.*)\\.js$": "$1"
     },
     "extensionsToTreatAsEsm": [
       ".ts"
